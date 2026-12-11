@@ -2,7 +2,7 @@
 
 The native mod is based on the GPL-2.0-licensed `fruityloops1/smo-practice-2` project, pinned as a Git submodule at `55370dc50b20aa4302a70d002e877df16d86448b`.
 
-The viewer uses the Practice Mod's NVN/ImGui rendering path, but no longer creates a Practice Mod menu or installs hooks into the game's `HakoniwaSequence` lifecycle. The input panel is drawn directly from the NVN present callback and anchored to the bottom-right of the viewport.
+The input viewer is drawn through the upstream NVN/ImGui presentation callback. It does not create a Practice Mod menu and does not install hooks into the game's `HakoniwaSequence` lifecycle. The controller layout is a native ImGui recreation of the Flat-Sticks reference; the original browser CSS/SVG assets are not loaded by the game.
 
 ## Build
 
@@ -17,8 +17,10 @@ The GitHub Actions workflow performs the same build and publishes a ZIP artifact
 
 ## Compatibility boundary
 
-The source offsets and controller helpers come from the upstream Practice Mod 1.3.0 symbol set. This revision removes the custom game-sequence hooks that were present in the first build. It still uses the upstream NVN rendering hooks and has not yet been verified on Peanuts Native 0.2.0 or on-device. CI success proves compilation and packaging only, not runtime compatibility.
+The source offsets and controller helpers come from the upstream Practice Mod 1.3.0 symbol set. The viewer uses the upstream NVN presentation hook and has not yet been verified on Peanuts Native 0.2.0 or on-device. CI success proves compilation and packaging only, not runtime compatibility.
 
-## License
+## Licenses
 
-The code module is derived from `smo-practice-2`, which is GPL-2.0. Its source is pinned in the submodule and its license is copied into the generated package. The custom overlay source and patching script are provided for this GPL-2.0 module build.
+The code module is derived from `smo-practice-2`, which is GPL-2.0. Its source is pinned in the submodule and its license is copied into the generated package.
+
+The Flat-Sticks visual arrangement is adapted from the BSD-licensed `gamepadviewer-procon` project. The required notice and acknowledgment are included in the repository and generated package.

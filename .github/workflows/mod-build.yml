@@ -35,11 +35,13 @@ jobs:
           mkdir -p dist/SMO-InputViewer/exefs
           cp vendor/smo-practice-2/build/subsdk9 dist/SMO-InputViewer/exefs/subsdk9
           cp vendor/smo-practice-2/LICENSE dist/SMO-InputViewer/LICENSE
+          cp THIRD_PARTY_NOTICES.md dist/SMO-InputViewer/THIRD_PARTY_NOTICES.md
           cat > dist/SMO-InputViewer/SOURCE.txt <<'EOF'
           SMO Input Viewer code module
           Base source: https://github.com/fruityloops1/smo-practice-2
           Pinned base commit: 55370dc50b20aa4302a70d002e877df16d86448b
           Local viewer-only changes and build instructions: https://github.com/Frozican/SMO-TAS-Studio
+          Flat-Sticks visual reference: https://github.com/shmove/gamepadviewer-procon
           The module is distributed under the upstream GPL-2.0 license.
           EOF
           cd dist
