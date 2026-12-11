@@ -2,7 +2,7 @@
 
 An in-game TAS editor for Super Mario Odyssey 1.3.0, targeting Peanuts Native on Android.
 
-The portable C++ core includes frame input data, timeline editing, recording/playback state, project serialization, and a touch-first overlay model. The game-specific adapter remains separate: Peanuts Native supports code modules with ExLaunch-style hooks, but SMO 1.3.0 hook addresses and the guest touch-input path still need verification before an installable mod can be claimed.
+The portable C++ core includes frame input data, timeline editing, recording/playback state, project serialization, a touch-first overlay model, and a frame-boundary runtime bridge. The game-specific adapter remains separate: Peanuts Native supports code modules with ExLaunch-style hooks, but SMO 1.3.0 hook addresses, controller layouts, and the guest touch-input path still need verification before an installable mod can be claimed.
 
 ## Target
 - Game: Super Mario Odyssey 1.3.0
@@ -14,7 +14,8 @@ The portable C++ core includes frame input data, timeline editing, recording/pla
 - [x] Touch overlay layout and interaction logic
 - [x] Timeline button lanes (A/B/X/Y)
 - [x] Record, stop, playback, pause, and frame-step controls
-- [x] Automated core and UI tests
+- [x] Automated core, UI, and runtime-bridge tests
+- [x] Portable once-per-frame recording/playback bridge
 - [ ] Verified SMO 1.3.0 input hooks
 - [ ] Verified in-game draw hook
 - [ ] Peanuts Native code-mod package
