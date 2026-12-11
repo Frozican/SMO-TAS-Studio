@@ -20,7 +20,7 @@ jobs:
           submodules: recursive
 
       - name: Install patch-script runtime
-        run: apk add --no-cache python3
+        run: apk add --no-cache python3 zip
 
       - name: Apply viewer-only source
         run: python3 mod/apply_overlay.py
