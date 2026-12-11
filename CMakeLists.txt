@@ -9,6 +9,7 @@ add_library(smo_tas_core
   src/tas/Recorder.cpp
   src/tas/Playback.cpp
   src/ui/Overlay.cpp
+  src/runtime/RuntimeBridge.cpp
 )
 target_include_directories(smo_tas_core PUBLIC include)
 if(MSVC)
@@ -23,3 +24,6 @@ add_test(NAME smo_tas_tests COMMAND smo_tas_tests)
 add_executable(smo_tas_overlay_tests tests/OverlayTests.cpp)
 target_link_libraries(smo_tas_overlay_tests PRIVATE smo_tas_core)
 add_test(NAME smo_tas_overlay_tests COMMAND smo_tas_overlay_tests)
+add_executable(smo_tas_runtime_bridge_tests tests/RuntimeBridgeTests.cpp)
+target_link_libraries(smo_tas_runtime_bridge_tests PRIVATE smo_tas_core)
+add_test(NAME smo_tas_runtime_bridge_tests COMMAND smo_tas_runtime_bridge_tests)
