@@ -13,6 +13,19 @@ This directory defines the integration boundary for the game-specific module. It
 
 This means the 0.2.0 version bump does not remove the need to verify SMO-specific hooks. It also does not provide SMO 1.3.0 function addresses.
 
+## Implemented frame-boundary bridge
+
+`include/smo_tas/RuntimeBridge.hpp` and `src/runtime/RuntimeBridge.cpp` now provide the portable logic between a future game hook and the TAS core:
+
+- accepts one live `InputFrame` per simulation frame;
+- records at most once for a given frame ID, even if the hook is reached more than once;
+- substitutes the next playback frame at that same boundary;
+- gives playback priority over recording;
+- returns live input after playback is exhausted;
+- can be reset when the game timeline is restarted.
+
+This is deliberately independent of SMO memory layouts. The real hook must still supply a verified frame counter and convert the game's controller structure into `InputFrame`.
+
 ## Adapter work still required
 
 1. Build an ExLaunch module for the SMO title ID.
