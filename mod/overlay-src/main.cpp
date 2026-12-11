@@ -1,4 +1,5 @@
 #include "al/Library/Sequence/Sequence.h"
+#include "diag/assert.hpp"
 #include "heap/seadExpHeap.h"
 #include "heap/seadHeapMgr.h"
 #include "hook/trampoline.hpp"
