@@ -8,8 +8,8 @@ The viewer is positioned in the **bottom-right corner**. It shows face buttons, 
 
 - [x] Portable C++ viewer model and host-side tests
 - [x] Native SMO 1.3.0 code-mod build path based on the public Practice Mod 1.3.0 source
-- [x] Viewer-only startup and render path (other Practice Mod features are not installed as hooks)
-- [ ] Successful Peanuts Native 0.2.0 mod build on the target device
+- [x] Standalone viewer render callback; custom game-sequence hooks removed
+- [ ] Successful Peanuts Native 0.2.0 startup on the target device
 - [ ] On-device visual and controller-input verification
 
 ## Build the portable core
@@ -22,7 +22,7 @@ The viewer is positioned in the **bottom-right corner**. It shows face buttons, 
 
 See [mod/README.md](mod/README.md). GitHub Actions builds the module and publishes a ZIP artifact.
 
-The native module uses the SMO 1.3.0 hook locations and controller helpers from the pinned upstream Practice Mod source. The build artifact is not claimed to be device-tested until it has been installed and checked in Peanuts Native.
+The native module uses the Practice Mod 1.3.0 NVN/ImGui rendering path and controller helpers. The viewer no longer installs custom hooks into the game's sequence lifecycle. The build artifact is not claimed to be device-tested until it has been installed and checked in Peanuts Native.
 
 ## Legal notice
 

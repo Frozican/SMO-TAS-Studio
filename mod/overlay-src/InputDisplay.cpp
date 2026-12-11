@@ -1,9 +1,7 @@
 #include "pe/Menu/InputDisplay.h"
 #include "al/Library/Controller/JoyPadUtil.h"
 #include "imgui.h"
-#include "pe/Menu/UserConfig.h"
 #include <algorithm>
-#include <cmath>
 
 namespace pe {
 namespace {
@@ -47,11 +45,8 @@ void stick(ImDrawList* draw, ImVec2 center, const sead::Vector2f& value,
 }
 }
 
-void InputDisplay::draw()
+void drawInputViewer()
 {
-    if (!getConfig()->mInputDisplayEnabled)
-        return;
-
     ImGuiIO& io = ImGui::GetIO();
     const float scale = std::clamp(io.DisplaySize.x / 1600.0f, 0.65f, 1.0f);
     const float width = 360.0f * scale;
@@ -69,32 +64,31 @@ void InputDisplay::draw()
     const sead::Vector2f& left = al::getLeftStick(-1);
     const sead::Vector2f& right = al::getRightStick(-1);
 
-    // Shoulder buttons
     pill(draw, p(28, 20), "ZL", al::isPadHoldZL(-1), 38 * scale, 20 * scale);
     pill(draw, p(76, 20), "L", al::isPadHoldL(-1), 30 * scale, 20 * scale);
     pill(draw, p(284, 20), "R", al::isPadHoldR(-1), 30 * scale, 20 * scale);
     pill(draw, p(332, 20), "ZR", al::isPadHoldZR(-1), 38 * scale, 20 * scale);
-
-    // Minus / plus
     pill(draw, p(151, 20), "−", al::isPadHoldMinus(-1), 25 * scale, 18 * scale);
     pill(draw, p(209, 20), "+", al::isPadHoldPlus(-1), 25 * scale, 18 * scale);
 
-    // D-pad
     dot(draw, p(48, 77), "↑", al::isPadHoldUp(-1), 10 * scale);
     dot(draw, p(48, 119), "↓", al::isPadHoldDown(-1), 10 * scale);
     dot(draw, p(27, 98), "←", al::isPadHoldLeft(-1), 10 * scale);
     dot(draw, p(69, 98), "→", al::isPadHoldRight(-1), 10 * scale);
 
-    // Both analog sticks
     stick(draw, p(133, 100), left, al::isPadHoldPressLeftStick(-1), 25 * scale);
     stick(draw, p(225, 100), right, al::isPadHoldPressRightStick(-1), 25 * scale);
 
-    // Face buttons
     dot(draw, p(306, 73), "X", al::isPadHoldX(-1), 11 * scale);
     dot(draw, p(306, 115), "B", al::isPadHoldB(-1), 11 * scale);
     dot(draw, p(285, 94), "Y", al::isPadHoldY(-1), 11 * scale);
     dot(draw, p(327, 94), "A", al::isPadHoldA(-1), 11 * scale);
 
     draw->AddText(p(12, 146), kMuted, "INPUT");
+}
+
+void InputDisplay::draw()
+{
+    drawInputViewer();
 }
 } // namespace pe

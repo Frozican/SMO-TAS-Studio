@@ -2,7 +2,7 @@
 
 The native mod is based on the GPL-2.0-licensed `fruityloops1/smo-practice-2` project, pinned as a Git submodule at `55370dc50b20aa4302a70d002e877df16d86448b`.
 
-The build script replaces the upstream display renderer and startup entry point, then trims the menu to one passive input display. The display is anchored to the bottom-right of the game's viewport and reads the game's existing controller helpers for button and stick state.
+The viewer uses the Practice Mod's NVN/ImGui rendering path, but no longer creates a Practice Mod menu or installs hooks into the game's `HakoniwaSequence` lifecycle. The input panel is drawn directly from the NVN present callback and anchored to the bottom-right of the viewport.
 
 ## Build
 
@@ -17,7 +17,7 @@ The GitHub Actions workflow performs the same build and publishes a ZIP artifact
 
 ## Compatibility boundary
 
-The source offsets and controller helpers come from the upstream Practice Mod 1.3.0 symbol set. The module has not yet been tested on the user's Peanuts Native 0.2.0 installation or Android device. The CI artifact proves compilation and packaging only, not runtime compatibility.
+The source offsets and controller helpers come from the upstream Practice Mod 1.3.0 symbol set. This revision removes the custom game-sequence hooks that were present in the first build. It still uses the upstream NVN rendering hooks and has not yet been verified on Peanuts Native 0.2.0 or on-device. CI success proves compilation and packaging only, not runtime compatibility.
 
 ## License
 
