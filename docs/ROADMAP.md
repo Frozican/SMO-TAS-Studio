@@ -10,6 +10,7 @@
 ## Milestone 2 — Peanuts Native integration
 - [x] Confirm that Peanuts Native supports code mods with ExLaunch-style hooks
 - [x] Define a separate runtime adapter boundary
+- [x] Implement portable once-per-frame input capture and playback substitution
 - [ ] Verify SMO 1.3.0 controller sampling and input-application call sites
 - [ ] Verify the in-game draw callback and renderer ABI
 - [ ] Verify whether guest touch input is exposed to code mods
@@ -26,5 +27,6 @@
 ## Milestone 4 — Workflow
 - [ ] Save/load projects on device
 - [ ] Import/export project files
+- [x] Add unit tests for duplicate hook calls and frame-boundary playback progression
 - [ ] Verify frame-perfect playback and lag-frame handling
 - [ ] Rewind/state support only if the runtime exposes a safe, reliable mechanism
