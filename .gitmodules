@@ -1,0 +1,3 @@
+[submodule "vendor/smo-practice-2"]
+	path = vendor/smo-practice-2
+	url = https://github.com/fruityloops1/smo-practice-2.git
