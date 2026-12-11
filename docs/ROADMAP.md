@@ -8,20 +8,23 @@
 - [x] Automated core tests and CI
 
 ## Milestone 2 — Peanuts Native integration
-- [ ] Confirm supported mod entry points and build toolchain
-- [ ] Add a runtime adapter for SMO 1.3.0
-- [ ] Capture live controller state
-- [ ] Apply recorded input at the correct simulation boundary
-- [ ] Verify on device
+- [x] Confirm that Peanuts Native supports code mods with ExLaunch-style hooks
+- [x] Define a separate runtime adapter boundary
+- [ ] Verify SMO 1.3.0 controller sampling and input-application call sites
+- [ ] Verify the in-game draw callback and renderer ABI
+- [ ] Verify whether guest touch input is exposed to code mods
+- [ ] Package and test the code module on-device
 
 ## Milestone 3 — In-game editor
-- [ ] Touch-friendly overlay
-- [ ] Timeline navigation and frame selection
-- [ ] Piano-roll button lanes
+- [x] Touch-first overlay state and layout
+- [x] Timeline navigation and frame selection
+- [x] Piano-roll button lanes for A/B/X/Y
+- [x] Record, stop, playback, pause, and frame-step controls
 - [ ] Stick and motion input editor
+- [ ] Wire the overlay to the verified game renderer and input adapter
 
 ## Milestone 4 — Workflow
 - [ ] Save/load projects on device
 - [ ] Import/export project files
-- [ ] Playback controls and frame advance
+- [ ] Verify frame-perfect playback and lag-frame handling
 - [ ] Rewind/state support only if the runtime exposes a safe, reliable mechanism
